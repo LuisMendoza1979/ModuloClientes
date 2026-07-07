@@ -27,6 +27,7 @@ header{
     display: flex;
     justify-content: flex-end;
     padding: 10px;
+    
 }
 
 header a{
@@ -34,11 +35,11 @@ header a{
     text-decoration: none;
     font-family: var(--fuente-primaria);
     height: 5vh;
-    
+    font-size: 1.25rem; 
 }
 
 header a:hover{
-   font-size: 1.25rem; 
+   font-size: 1.5rem; 
 }
 
 main{
@@ -277,18 +278,20 @@ footer{
         }
 
     .btn_crud:hover {
+        transform: translateY(-2px);
         background-color: var(--color-terciario);
     }
 
     .btn_crud:active {
-        transform: scale(0.98); /* Sutil efecto de hundimiento al hacer clic */
+        transform: translateY(0);
+        /*transform: scale(0.98); /* Sutil efecto de hundimiento al hacer clic */
     }
 
 
 
     /*ESTILOS FORMULARIO*/
 
-        input, select{
+        input:not([type="checkbox"]):not([type="radio"]), select{
             background-color: var(--color-fondo-oscuro);
             border-radius: 8px;
             border: none;
@@ -302,6 +305,8 @@ footer{
             -moz-appearance: none;    /* Para Firefox */
             appearance: none;         /* Estándar moderno */
         }
+
+        
 
         label{
             color: var(--color-primario-fuente);
@@ -477,3 +482,298 @@ footer{
     margin-top: 50px;
     gap: 80px;
 }
+
+/*ESTILOS LOGIN*/
+
+.login{
+    width: 50vw;    
+}
+
+.formulario-login{
+
+    width: 50%;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(10, 1fr);
+    /*background-color: aquamarine;*/
+    height: 40vh;
+    row-gap: 8px;
+}
+
+.input-login{
+    width: 100% !important;
+    border-bottom: solid 2px #4a4a4a !important;
+    height: 90% !important;
+    background-color: transparent !important;
+    border-radius: 0px !important;
+}
+
+.input-login::placeholder{
+    width: 80%;
+    height: 90%;
+    font-size: 1.25rem;
+    font-weight: 400;   
+}
+
+.wrap-encabezado-login{
+    grid-row-start: 2;   
+}
+
+.wrap-encabezado-login h2{
+    font-size: 3.5rem;
+    color: var(--color-secundario);
+}
+
+.usuario{
+    grid-column: span 1;
+    grid-row: span 2;
+    /*background-color: aliceblue;*/
+    grid-row-start: 6;
+    width: 80%;
+}
+
+.contrasena{
+    grid-column: span 1;
+    grid-row: span 2;
+    /*background-color: aliceblue;*/
+    grid-row-start: 9;
+    position: relative;
+    width: 80%;
+}
+
+.usuario .input-login {
+    width: 100% !important; 
+    padding-right: 30px !important; 
+    box-sizing: border-box !important; /* Asegura que el padding no deforme el tamaño de la barra */
+    text-align: left !important;
+    font-size: 1.5rem !important;
+    
+}
+
+.contrasena .input-login {
+    width: 100% !important; 
+    padding-right: 30px !important; /* Evita que el texto largo de la contraseña se encime con el icono */
+    box-sizing: border-box !important; /* Asegura que el padding no deforme el tamaño de la barra */
+    text-align: left !important;
+    font-size: 1.5rem !important;
+}
+
+.contrasena i {
+    /* 3. Posicionamos de forma absoluta dentro del contenedor */
+    position: absolute;
+    right: 5px;          /* Lo separa un poco del borde derecho de la línea */
+    bottom: 20px;         /* Lo sube ligeramente para que quede justo encima de la línea */
+    cursor: pointer;
+}
+
+.wrap-texto-password{
+    grid-row-start: 10;
+}
+
+.wrap-texto-password a{
+    text-decoration: none;
+    color: var(--color-primario-fuente);
+    font-family: var(--fuente-primaria);
+    font-size: 1.20rem;
+    font-weight: 500;
+    grid-row-start: 10;
+}
+
+.div-btn-form-login{
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+    height: 30vh;
+    /*background-color: #E9B05F;*/
+    justify-content: center;    
+}
+
+.div-btn-form-login h3{
+    color: var(--color-primario-fuente);
+    font-family: var(--fuente-primaria);
+    font-weight: 200;
+    margin-bottom: 10px;    
+}
+
+.btn_login {
+            background-color: var(--color-primario);
+            color: var(--color-secundario-fuente);
+            font-size: 1.5rem;
+            width: 85%;
+            height: 60px;
+            /*padding: 10px 0;          👈 En lugar de height, usamos padding para dar la altura de forma segura */
+            /* SOLUCIÓN DE ALTURA ESTABLE */
+            display: inline-flex;    /* Usamos flex interno para centrar el texto perfectamente */
+            align-items: center;     /* Centrado vertical del texto */
+            justify-content: center; /* Centrado horizontal del texto */
+            flex-shrink: 0;          /* 👈 Bloquea a Flexbox para que NO encoja el botón verticalmente */
+            border: none;            
+            cursor: pointer;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(246, 169, 45, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s; /* Transición suave */
+            margin-bottom: 60px;
+        }
+
+    .btn_login:hover {
+        background-color: var(--color-terciario);
+        transform: translateY(-2px);
+    }
+
+    .btn_login:active {
+        transform: scale(0.98); /* Sutil efecto de hundimiento al hacer clic */
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn_login_vinotinto {
+            background-color: var(--color-secundario);
+            color: var(--color-secundario-fuente);
+            font-size: 1.5rem;
+            width: 85%;
+            height: 60px;
+            /* DAR UNA ALTURA ESTABLE */
+            display: inline-flex;    /* Usamos flex interno para centrar el texto perfectamente */
+            align-items: center;     /* Centrado vertical del texto */
+            justify-content: center; /* Centrado horizontal del texto */
+            flex-shrink: 0;          /* Bloquea a Flexbox para que NO encoja el botón verticalmente */
+            border: none;            /* Por si es una etiqueta <button> */
+            cursor: pointer;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(112, 28, 28, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s; /* Transición suave */
+        
+        }
+
+        .btn_login_vinotinto:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Cuando el usuario hace clic, el botón se "aplana" (menos sombra) */
+        .btn_login_vinotinto:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+    /*ESTILOS REGISTRO*/
+
+    .registro{
+        width: 50wh;           
+    }
+
+    .formulario-registro{
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(8,1fr);
+        row-gap: 20px;  
+        height: 70vh;  
+    }
+
+    
+
+    input[type="checkbox"].terminos {
+    /* 1. Apagamos el diseño por defecto del navegador */
+    appearance: none;
+    -webkit-appearance: none;
+    
+    /* 2. Le damos nuestro propio diseño de caja */
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--color-primario-fuente);
+    border-radius: 4px; /* Bordes ligeramente redondeados */
+    background-color: transparent;
+    cursor: pointer;
+    
+    /* Preparamos una transición suave para los cambios de color */
+    transition: all 0.2s ease;
+    
+    /* Centramos el "visto" usando flexbox */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/*Qué pasa cuando el checkbox está SELECCIONADO (:checked) */
+input[type="checkbox"].terminos:checked {
+    background-color: var(--color-primario-fuente); /* Se rellena de este color */
+    border-color: var(--color-primario);
+}
+
+/* 5. Dibujamos el "visto" o la palomita blanca usando CSS puro */
+input[type="checkbox"].terminos:checked::before {
+    content: "";
+    width: 6px;
+    height: 11px;
+    border: solid white;
+    border-width: 0 3px 3px 0; /* Esto dibuja una 'L' */
+    transform: rotate(45deg);   /* Al rotarla 45 grados, se convierte en un visto */
+    margin-bottom: 2px;         /* Ajuste fino de posición */
+}
+
+    
+label[for="tyc"]{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    grid-row-start: 7;
+}
+
+.datos-registro{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+#registro1{
+    grid-row-start: 3;
+}
+
+#registro2{
+    grid-row-start: 4;
+    position: relative;
+}
+
+#registro3{
+    grid-row-start: 5;
+    position: relative;
+}
+
+#registro2 i, #registro3 i{
+    position: absolute;
+    right: 60px;
+    bottom: 10px;
+}
+
+
+#registro5{
+    grid-row-start: 6;
+}
+
+.wrap-encabezado-registro{
+    grid-row-start: 1;   
+}
+
+.wrap-encabezado-registro h2{
+    font-size: 3.5rem;
+    color: var(--color-secundario);
+}
+
+.datos-registro input{
+    width: 90%;
+}
+
+.btn-guardar{
+    margin-bottom: 30px;
+}
+
+/*Oculta el ojo nativo de revelar contraseña en Edge/Chromium*/
+input::-ms-reveal {
+    display: none;
+}
+
+/* oculta el botón nativo de limpiar texto (la X) */
+input::-ms-clear {
+    display: none;
+}
+

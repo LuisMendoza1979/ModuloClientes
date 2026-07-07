@@ -44,15 +44,16 @@ if (isset($_GET['consultar_id']) && !empty($_GET['consultar_id'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Clientes</title>
-    <link rel="stylesheet"   href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet"   href="./CSS/styles.css">
+    <link rel="stylesheet"   href="./CSS/all.min.css">
+    
 
 </head>
 
 <body>
 
 <header>
-  <a href="#cerrar_sesion">Cerrar Sesión <i class="fa-solid fa-window-restore"></i></a>
+  <a href="#cerrar_sesion">Cerrar Sesión <i class="fa-solid fa-right-from-bracket fa-xl" style="color: rgb(207, 61, 25);"></i></a>
   
 </header>
 
