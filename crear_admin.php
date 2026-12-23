@@ -11,7 +11,8 @@
 
     $stmt->bind_param("ss",$correo_usuario, $password);
 
-    if($stmt->execute()){
+    $resultado = $stmt->execute();
+    if($resultado){
         echo "Aministrador creado";
     }else{
         echo "ERROR:" . $conn->error;

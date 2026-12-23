@@ -31,6 +31,9 @@ if (isset($_GET['consultar_id']) && !empty($_GET['consultar_id'])) {
         $correo = $cliente['correo'];
         $tel = $cliente['telefono'];
         $edad = $cliente['edad'];
+
+        
+
     } else {
         echo "<script>alert('Cliente no encontrado');</script>";
     }

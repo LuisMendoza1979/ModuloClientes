@@ -1,0 +1,38 @@
+.formularioProducto {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+  row-gap: 40px;
+  column-gap: 20px;
+}
+
+.formularioProducto div {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.precio {
+  grid-column-start: 3;
+  grid-row-start: 3;
+}
+
+.stock {
+  grid-column-start: 2;
+  grid-row-start: 3;
+}
+
+.descripcion {
+  grid-column-start: 1;
+  grid-column-end: 4;
+}
+
+.fotografia {
+  grid-column-start: 1;
+  grid-row-start: 5;
+}
+
+.nombres {
+  grid-column-start: 1;
+  grid-row-start: 3;
+}

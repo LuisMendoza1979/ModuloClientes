@@ -1,0 +1,661 @@
+:root {
+  --pc-primary: #ff9553;
+  --pc-primary-dark: #e67e3d;
+  --pc-secondary: #811f1f;
+  --pc-tertiary: #e9b05f;
+  --pc-font-accent: #cf3d19;
+  --pc-bg-light: #eaeaea;
+  --pc-bg-dark: #d9d9d9;
+  --pc-white: #ffffff;
+  --pc-text: #2d2d2d;
+  --pc-muted: #666666;
+  --pc-border: #e0e0e0;
+  --pc-radius: 14px;
+  --pc-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+  --pc-font: Arial, Helvetica, sans-serif;
+}
+
+.pc-ventas-layout * {
+  box-sizing: border-box;
+  font-family: var(--pc-font);
+}
+
+/* Contenedor principal de 2 columnas (izquierda logo, derecha asistente) */
+.pc-ventas-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 38%) 1fr;
+  gap: 2rem;
+  align-items: center;
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  background-color: var(--pc-bg-light);
+  min-height: calc(
+    100vh - 120px
+  ); /* Ajusta según altura de tu navbar + footer */
+}
+
+/* --- Columna Izquierda: Branding --- */
+.pc-branding-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+}
+
+.pc-page-title {
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  font-weight: 400;
+  color: var(--pc-tertiary);
+  margin: 0 0 1.5rem 0;
+  letter-spacing: 0.5px;
+}
+
+.pc-logo-wrapper {
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pc-logo-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* --- Columna Derecha: Asistente --- */
+.pc-wizard-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  min-width: 0; /* Evita desbordamiento de tablas en CSS Grid */
+}
+
+.pc-wizard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.pc-wizard-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--pc-secondary);
+}
+
+.pc-wizard-header p {
+  margin: 0.25rem 0 0 0;
+  font-size: 0.875rem;
+  color: var(--pc-muted);
+}
+
+.pc-badges {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.pc-badge-folio {
+  background: #fff3eb;
+  color: var(--pc-font-accent);
+  border: 1px solid #ffd1b3;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.pc-badge-status {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* --- Tarjeta de Progreso (Stepper) --- */
+.pc-stepper-card {
+  background: var(--pc-white);
+  border-radius: var(--pc-radius);
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--pc-shadow);
+}
+
+.pc-stepper {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pc-stepper::before {
+  content: "";
+  position: absolute;
+  top: 17px;
+  left: 8%;
+  right: 8%;
+  height: 2px;
+  background: var(--pc-border);
+  z-index: 0;
+}
+
+.pc-step {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  flex: 1;
+  text-align: center;
+  cursor: pointer;
+}
+
+.pc-step-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--pc-white);
+  border: 2px solid var(--pc-border);
+  color: var(--pc-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.875rem;
+  transition: all 0.2s ease;
+}
+
+.pc-step-label {
+  font-size: 0.78rem;
+  color: var(--pc-muted);
+  font-weight: 600;
+}
+
+.pc-step.is-active .pc-step-circle {
+  background: var(--pc-primary);
+  border-color: var(--pc-primary);
+  color: var(--pc-white);
+  box-shadow: 0 0 0 4px rgba(255, 149, 83, 0.2);
+}
+
+.pc-step.is-active .pc-step-label {
+  color: var(--pc-font-accent);
+}
+
+.pc-step.is-completed .pc-step-circle {
+  background: var(--pc-secondary);
+  border-color: var(--pc-secondary);
+  color: var(--pc-white);
+}
+
+.pc-step.is-completed .pc-step-label {
+  color: var(--pc-secondary);
+}
+
+/* --- Tarjeta Principal de Contenido --- */
+.pc-step-card {
+  background: var(--pc-white);
+  border-radius: var(--pc-radius);
+  padding: 1.5rem;
+  box-shadow: var(--pc-shadow);
+}
+
+.pc-step-panel {
+  display: none;
+  animation: pcFadeIn 0.25s ease;
+}
+
+.pc-step-panel.is-active {
+  display: block;
+}
+
+@keyframes pcFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pc-panel-title {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--pc-font-accent);
+}
+
+.pc-panel-subtitle {
+  margin: 0.25rem 0 1.25rem 0;
+  font-size: 0.85rem;
+  color: var(--pc-muted);
+}
+
+/* --- Grillas de Formularios --- */
+.pc-form-box {
+  background: #f9fafb;
+  border: 1px solid #ececec;
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.pc-grid {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.pc-grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+.pc-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.pc-grid-4 {
+  grid-template-columns: 1.6fr 1.6fr 0.8fr 0.8fr;
+}
+
+.pc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.pc-field label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--pc-text);
+}
+
+.pc-field input,
+.pc-field select,
+.pc-field textarea {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  color: var(--pc-text);
+  background: var(--pc-white);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.pc-field input:focus,
+.pc-field select:focus,
+.pc-field textarea:focus {
+  outline: none;
+  border-color: var(--pc-primary);
+  box-shadow: 0 0 0 3px rgba(255, 149, 83, 0.2);
+}
+
+.pc-field input[readonly] {
+  background: #f3f4f6;
+  color: var(--pc-muted);
+  cursor: not-allowed;
+}
+
+.pc-hint {
+  font-size: 0.7rem;
+  color: var(--pc-muted);
+}
+
+.pc-alert-info {
+  background: #fff7ed;
+  border-left: 4px solid var(--pc-primary);
+  padding: 0.65rem 0.9rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  color: #7c2d12;
+  margin-top: 0.85rem;
+}
+
+/* --- Botones --- */
+.pc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.15rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
+}
+
+.pc-btn:active {
+  transform: scale(0.98);
+}
+
+.pc-btn-primary {
+  background: var(--pc-primary);
+  color: var(--pc-white);
+}
+
+.pc-btn-primary:hover {
+  background: var(--pc-primary-dark);
+}
+
+.pc-btn-secondary {
+  background: var(--pc-secondary);
+  color: var(--pc-white);
+}
+
+.pc-btn-secondary:hover {
+  background: #661717;
+}
+
+.pc-btn-outline {
+  background: var(--pc-white);
+  color: var(--pc-text);
+  border: 1px solid #d1d5db;
+}
+
+.pc-btn-outline:hover {
+  background: #f3f4f6;
+}
+
+.pc-btn-link-danger {
+  background: transparent;
+  color: #dc2626;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.pc-btn-link-danger:hover {
+  text-decoration: underline;
+}
+
+.pc-align-end {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+/* --- Tabla Responsiva --- */
+.pc-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #ececec;
+  border-radius: 10px;
+}
+
+.pc-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 620px;
+  font-size: 0.82rem;
+}
+
+.pc-table thead {
+  background: #f9fafb;
+}
+
+.pc-table th {
+  text-align: left;
+  padding: 0.7rem 0.75rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--pc-muted);
+  border-bottom: 1px solid #ececec;
+  white-space: nowrap;
+}
+
+.pc-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #f1f1f1;
+  color: var(--pc-text);
+  vertical-align: middle;
+}
+
+.pc-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.pc-tag-unit {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.pc-text-green {
+  color: #16a34a;
+  font-weight: 700;
+}
+.pc-text-bold {
+  font-weight: 700;
+}
+
+.pc-subtotal-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+.pc-subtotal-box {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: var(--pc-secondary);
+  font-weight: 700;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+/* --- Resumen Final (Paso 4) --- */
+.pc-summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.pc-summary-card {
+  background: #f9fafb;
+  border: 1px solid #ececec;
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.pc-summary-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  margin-bottom: 0.45rem;
+}
+
+.pc-summary-total {
+  border-top: 1px solid #d1d5db;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--pc-secondary);
+}
+
+/* --- Navegación inferior del wizard --- */
+.pc-wizard-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #ececec;
+  gap: 1rem;
+}
+
+/* --- Toast de notificaciones --- */
+.pc-toast {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  background: var(--pc-secondary);
+  color: var(--pc-white);
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: all 0.25s ease;
+  z-index: 9999;
+}
+
+.pc-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Responsividad
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .pc-ventas-layout {
+    grid-template-columns: 1fr;
+    padding: 1.25rem 1rem;
+    gap: 1.5rem;
+  }
+
+  .pc-branding-col {
+    flex-direction: row;
+    gap: 1.25rem;
+    padding: 0.5rem 0;
+  }
+
+  .pc-page-title {
+    margin: 0;
+    font-size: 2rem;
+  }
+
+  .pc-logo-wrapper {
+    max-width: 110px;
+  }
+
+  .pc-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .pc-grid-2,
+  .pc-grid-3,
+  .pc-grid-4,
+  .pc-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pc-step-label {
+    font-size: 0.68rem;
+  }
+
+  .pc-step-card {
+    padding: 1rem;
+  }
+
+  .pc-wizard-footer {
+    flex-direction: column-reverse;
+  }
+
+  .pc-wizard-footer .pc-btn {
+    width: 100%;
+  }
+}
+
+.datosVenta {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.factura {
+  background-color: #fff6ed;
+  border-color: #e9b05f;
+  color: #cf3d19;
+}
+
+.contenedor-select {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.btn_agregar {
+  background-color: var(--color-secundario);
+  color: var(--color-secundario-fuente);
+  font-size: 1rem;
+  width: 180px;
+  height: 50px;
+  /* DAR UNA ALTURA ESTABLE */
+  display: inline-flex; /* Usamos flex interno para centrar el texto perfectamente */
+  align-items: center; /* Centrado vertical del texto */
+  justify-content: center; /* Centrado horizontal del texto */
+  flex-shrink: 0; /* Bloquea a Flexbox para que NO encoja el botón verticalmente */
+  border: none; /* Por si es una etiqueta <button> */
+  cursor: pointer;
+  border-radius: 10px;
+  margin-top: 20px;
+  box-shadow: 0 5px 15px rgba(112, 28, 28, 0.4);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s; /* Transición suave */
+}
+
+.btn_agregar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Cuando el usuario hace clic, el botón se "aplana" (menos sombra) */
+.btn_agregar:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.descuentoDiv {
+  display: flex;
+  gap: 20px;
+}
+
+.sub {
+  margin-top: 20px;
+}
+
+.tot {
+  margin-top: 20px;
+}
+
+.btn-div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

@@ -31,9 +31,5 @@
         }
         }else{
           echo "Usuario no encontrado";
-        }
-
-
-    
-
-?>
+        }    
+        ?>

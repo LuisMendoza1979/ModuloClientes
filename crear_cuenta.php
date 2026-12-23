@@ -65,6 +65,6 @@
         echo "Error en la preparación de la consulta: " . $conn->error;
     }
 
-    $conn->close();
+    
 
 ?>
